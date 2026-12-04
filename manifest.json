@@ -79,15 +79,16 @@
       "thumb": "https://github.com/Makehuman-2/MH2_Creator_Portal/blob/main/resource/mandarinminidresss.thumb",
       "type": "clothes",
       "size": 1.89
-  },
-      "id": "teeth_forward",
-      "name": "Teeth_forward",
-      "type": "target",
+    },
+    "hm08-Teeth_forward_daniflor.zip": {
+      "descr": "Simple target that put the teeth a bit more forward by Daniel Flores.",
+      "url": "https://github.com/Makehuman-2/MH2_Creator_Portal/releases/download/cc-by/hm08-Teeth_forward_daniflor.zip",
+      "base": "hm08",
       "license": "CC0",
-      "description": "Simple target that put the teeth a bit more forward.",
-      "author": "Daniel Flores",
-      "url": "https://github.com/Makehuman-2/MH2_Creator_Portal/releases/download/portal-assets/teeth_forward.zip",
-      "thumb": "https://raw.githubusercontent.com/Makehuman-2/MH2_Creator_Portal/main/resource/teeth_forward_thumb.png"
+      "author": "Daniel Flores", 
+      "thumb": "https://raw.githubusercontent.com/Makehuman-2/MH2_Creator_Portal/main/resource/teeth_forward_thumb.png",
+      "type": "target",
+      "size": 0.57
     }
   ]
 }
