@@ -1,3 +1,21 @@
+# Maintainer Guide: Approving Asset Submissions
+
+> **Important:** **Never click "Merge pull request"** on asset submission PRs.
+
+---
+
+## Quick Approval (Via Actions Button)
+
+1. Open the `[ASSET SUBMISSION]` PR and inspect **Files changed** to verify the asset and license.
+2. Note the **PR Number** (e.g., `13`) and **Creator GitHub Username** (e.g., `makehumancreator`).
+3. On the PR's right sidebar under **Labels**, apply **`approved`**.
+4. Go to the **Actions** tab → **Publish Approved Asset to Release & Resource Folder** (left sidebar).
+5. Click **Run workflow** (right side, keep branch on `main`), enter the **PR Number** and **Creator GitHub Username**, and click **Run workflow**.
+6. Wait for the green checkmark (`✓`) to confirm the asset is published and the PR is closed automatically.
+
+---
+
+
 # Maintainer Guide: Manual Asset Approval & Publishing
 
 This guide covers the exact steps to review, package, and publish community asset submissions in **Makehuman-2/MH2_Creator_Portal** (with GitHub's `pull_request_target` security block left enabled).
