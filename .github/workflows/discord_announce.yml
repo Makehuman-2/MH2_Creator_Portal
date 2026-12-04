@@ -1,0 +1,100 @@
+name: Announce New Portal Asset to Discord
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'manifest.json'
+
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Post New Asset Embed to Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, subprocess, urllib.request
+
+          webhook_url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+          if not webhook_url:
+              print("No DISCORD_WEBHOOK_URL secret configured.")
+              exit(0)
+
+          with open("manifest.json", "r", encoding="utf-8") as f:
+              curr_data = json.load(f).get("packs", {})
+
+          try:
+              prev_raw = subprocess.check_output(["git", "show", "HEAD~1:manifest.json"], text=True)
+              prev_data = json.loads(prev_raw).get("packs", {})
+          except Exception:
+              prev_data = {}
+
+          new_keys = [k for k in curr_data.keys() if k not in prev_data]
+          if not new_keys:
+              print("No new packs added in this commit.")
+              exit(0)
+
+          repo_url = "https://github.com/Makehuman-2/MH2_Creator_Portal"
+          release_page = f"{repo_url}/releases/tag/cc-by"
+
+          for key in new_keys:
+              meta = curr_data[key]
+              descr = str(meta.get("descr", "New community asset available!")).strip()
+              author = str(meta.get("author", "Community Creator")).strip()
+              license_str = str(meta.get("license", "CC-BY")).strip()
+              asset_type = str(meta.get("type", "asset")).strip()
+              base_mesh = str(meta.get("base", "hm08")).strip()
+              size_mb = str(meta.get("size", "?")).strip()
+
+              raw_dl = str(meta.get("url", "")).strip()
+              dl_url = raw_dl if raw_dl.startswith("http") else f"https://github.com/{raw_dl.lstrip('/')}"
+
+              raw_thumb = str(meta.get("thumb", "")).strip()
+              thumb_url = (
+                  raw_thumb.replace("https://github.com/", "https://githubusercontent.com")
+                  .replace("/blob/main/", "/main/")
+              )
+
+              embed = {
+                  "title": f"✨ New Creator Portal Asset: {key}",
+                  "url": dl_url,
+                  "description": f"{descr}\n\n🔗 **[Download Asset Zip]({dl_url})** • 📦 **[View Release Page]({release_page})** • 🏠 **[Creator Portal Repo]({repo_url})**",
+                  "color": 3447003,
+                  "fields": [
+                      {"name": "Author", "value": author, "inline": True},
+                      {"name": "Category", "value": asset_type, "inline": True},
+                      {"name": "Base Mesh", "value": base_mesh, "inline": True},
+                      {"name": "License", "value": license_str, "inline": True},
+                      {"name": "Size", "value": f"{size_mb} MB", "inline": True},
+                  ],
+                  "footer": {"text": "MakeHuman 2 Creator Portal • Sync via Archive Downloader"}
+              }
+
+              # Discord embeds render PNG/JPG/WEBP/GIF URLs directly in image.url
+              if thumb_url.lower().endswith((".png", ".jpg", ".jpeg", ".webp", ".gif")):
+                  embed["image"] = {"url": thumb_url}
+
+              payload = json.dumps({
+                  "content": "🎉 **New Asset Added to the MakeHuman 2 Creator Portal!**",
+                  "embeds": [embed]
+              }).encode("utf-8")
+
+              req = urllib.request.Request(
+                  webhook_url,
+                  data=payload,
+                  headers={
+                      "Content-Type": "application/json",
+                      "User-Agent": "MH2-Creator-Portal-Webhook/1.0"
+                  }
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print(f"Posted Discord announcement for {key}: HTTP {resp.status}")
+          EOF
