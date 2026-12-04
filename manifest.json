@@ -81,5 +81,16 @@
       "size": 1.89
     }
   },
-  "assets": []
+  "assets": [
+    {
+      "id": "teeth_forward",
+      "name": "Teeth_forward",
+      "type": "target",
+      "license": "CC0",
+      "description": "Simple target that put the teeth a bit more forward.",
+      "author": "Daniel Flores",
+      "url": "https://github.com/Makehuman-2/MH2_Creator_Portal/releases/download/portal-assets/teeth_forward.zip",
+      "thumb": "https://raw.githubusercontent.com/Makehuman-2/MH2_Creator_Portal/main/resource/teeth_forward_thumb.png"
+    }
+  ]
 }
