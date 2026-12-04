@@ -1,48 +1,74 @@
-# Maintainer Guide: Approving Asset Submissions
+# Maintainer Guide: Manual Asset Approval & Publishing
 
-This guide covers the exact steps to review, approve, and publish community asset submissions in **Makehuman-2/MH2_Creator_Portal**.
+This guide covers the exact steps to review, package, and publish community asset submissions in **Makehuman-2/MH2_Creator_Portal** (with GitHub's `pull_request_target` security block left enabled).
 
-> **Important:** **Never click "Merge pull request"** on asset submission PRs. The automation packages the files into the `portal-assets` GitHub Release, updates `manifest.json`, saves the thumbnail to `resource/`, credits the creator, and closes the PR automatically.
-
----
-
-## Standard Approval Checklist
-
-1. **Open the Pull Request**
-   - Go to the **Pull requests** tab and open the `[ASSET SUBMISSION]` PR.
-
-2. **Inspect the Files**
-   - Click the **Files changed** tab and verify:
-     - All files are inside `assets/<type>/<asset_id>/` (asset file, `.thumb`, and `pack_manifest.json`).
-     - No unexpected scripts, workflows, or unrelated repository files were modified.
-     - `pack_manifest.json` has valid metadata (`id`, `name`, `type`, `license`, `author`, `files`).
-
-3. **Approve the Asset**
-   - Return to the **Conversation** tab.
-   - On the right sidebar, click **Labels** and select **`approved`**.
-
-4. **Verify Publishing**
-   - Go to the **Actions** tab and confirm **Publish Approved Asset to Release & Resource Folder** completes with a green checkmark (`✓`).
-   - Refresh the PR page to verify that it is **Closed** with the automated confirmation comment.
+> **Important:** **Never click "Merge pull request"** on asset submission PRs. Keep `main` clean by packaging the asset into Releases, updating `resource/` and `manifest.json`, and closing the PR manually.
 
 ---
 
-## Backup Method: Manual Workflow Trigger
+## Step 1: Inspect the Pull Request
 
-If adding the `approved` label fails to trigger the workflow (for example, due to GitHub `pull_request_target` event policy restrictions), trigger the workflow manually:
-
-1. Note the **PR Number** (e.g., `15`) and the **Creator's GitHub Username** (e.g., `DanielGitFlor`).
-2. Add the **`approved`** label to the PR so it remains tagged properly.
-3. Go to the **Actions** tab and select **Publish Approved Asset to Release & Resource Folder** on the left sidebar.
-4. Click the **Run workflow** dropdown button on the right (keep branch set to `main`).
-5. Enter the **PR Number** and **Creator GitHub Username**, then click **Run workflow**.
-6. Wait for the green checkmark (`✓`) to confirm the asset is live and the PR has been closed.
+1. Open the `[ASSET SUBMISSION]` PR under the **Pull requests** tab.
+2. Click **Files changed** and verify:
+   - Only valid asset files are included inside `assets/<type>/<asset_id>/` (e.g., `.target`/`.mhclo`, `.thumb`, and `pack_manifest.json`).
+   - Note the **Target Mesh Base** (`hm08` or `common`) and **License** (`CC0`, `CC-BY`, etc.) from the PR description.
+   - No malicious scripts or unrelated repository files were modified.
 
 ---
 
-## Troubleshooting: `pull_request_target` Blocked by Policy
+## Step 2: Clean & Re-Zip the Asset
 
-If adding the `approved` label fails immediately with *"GitHub restricts `pull_request_target` on public repositories by default"*:
+1. Download the submitted files from the PR branch.
+2. Clean up the folder before zipping:
+   - Remove `pack_manifest.json`.
+   - Remove duplicate preview images (keep only the actual asset files and one `.thumb` file).
+   - Keep a copy of the thumbnail image (`<thumb_name>.thumb` or `.png`) aside for Step 4.
+3. Zip the clean asset files into a `.zip` named using your repository convention:
+   - Format: `hm08-<asset_name>.zip` (e.g., `hm08-Teeth_forward_daniflor.zip`).
+   - Note the exact file size in **MB** (e.g., `0.57`) for `manifest.json`.
 
-1. Go to **Organization Settings** (`Makehuman-2` → **Settings** → **Actions** → **Policies**) or **Repository Settings** (`MH2_Creator_Portal` → **Settings** → **Actions** → **General**).
-2. Configure or update the **Actions event policy** to explicitly allow **`pull_request_target`** for `MH2_Creator_Portal`.
+---
+
+## Step 3: Upload the Zip to GitHub Releases
+
+1. Go to **Releases** on the right sidebar of `Makehuman-2/MH2_Creator_Portal`.
+2. Edit the release matching the asset's license tag (e.g., **`cc0`** or **`cc-by`**).
+3. Drag and drop `hm08-<asset_name>.zip` into **Attach binaries** and click **Update release**.
+
+---
+
+## Step 4: Upload Thumbnail & Update `manifest.json` on `main`
+
+1. **Upload the thumbnail:**
+   - Open the **`resource/`** folder on `main`, click **Add file** → **Upload files**, upload your thumbnail file, and commit directly to `main`.
+
+2. **Add the entry inside `"packs"` in `manifest.json`:**
+   - Open **`manifest.json`** on `main` and click the **Edit (pencil)** icon.
+   - Add a comma `,` after the previous entry's closing `}`, then paste the new entry mirroring the exact schema below:
+
+```json
+    "hm08-<asset_name>.zip": {
+      "descr": "<Short description of the asset> by <Author Name>.",
+      "url": "Makehuman-2/MH2_Creator_Portal/releases/download/<license-tag>/hm08-<asset_name>.zip",
+      "base": "<hm08 or common>",
+      "license": "<CC0 or CC-BY>",
+      "author": "<Author Name>",
+      "thumb": "https://github.com<thumb_filename>",
+      "type": "<target | clothes | hair | eyes | skin | proxy>",
+      "size": 0.00
+    }
+```
+
+3. **Verify closing braces before committing:**
+   - Ensure the last entry inside `"packs"` does **not** have a trailing comma.
+   - Ensure the bottom of `manifest.json` ends with **`  }\n}`** (closing `"packs"` and the root JSON object).
+   - Commit directly to `main`.
+
+---
+
+## Step 5: Label & Close the Pull Request
+
+1. Return to the `[ASSET SUBMISSION]` Pull Request.
+2. On the right sidebar under **Labels**, apply **`approved`**.
+3. Leave a confirmation comment (e.g., `✅ Approved and published to the Creator Portal!`) and click **Close pull request**.
+
