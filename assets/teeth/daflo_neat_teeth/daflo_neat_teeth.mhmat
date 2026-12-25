@@ -1,0 +1,82 @@
+# This is a material for MakeHuman or MPFB
+
+// Metadata
+
+tag 
+name daflo_neat_teeth
+description 
+license CC0
+homepage 
+author Daniel Flores
+
+// Color
+
+diffuseColor 0.5000 0.5000 0.5000
+specularColor 0.5000 0.5000 0.5000
+
+// Texture
+
+diffuseTexture daflo_neat_teeth_diffuse.png
+roughnessmapTexture daflo_neat_teeth_roughnessmap.png
+
+// Intensity
+
+
+// SSS
+
+sssEnabled False
+
+// Various
+
+litsphereTexture lit_leather
+metallic 0.0000
+ior 1.4500
+roughness 0.7000
+shininess 0.3000
+opacity 1.0000
+shadeless False
+wireframe False
+transparent False
+alphaToCoverage True
+backfaceCull True
+depthless False
+castShadows True
+receiveShadows True
+autoBlendSkin False
+
+// Shader properties (only affects how things look in MakeHuman)
+
+
+// The following settings would also have been valid, but do currently not have a value
+//
+// uuid
+// shaderParam
+// emissiveColor
+// ambientColor
+// viewPortColor
+// bumpmapTexture
+// normalmapTexture
+// displacementmapTexture
+// specularmapTexture
+// transmissionmapTexture
+// opacitymapTexture
+// metallicmapTexture
+// aomapTexture
+// emissionColorMapTexture
+// emissionStrengthMapTexture
+// subsurfaceColorMapTexture
+// subsurfaceStrengthMapTexture
+// diffuseIntensity
+// bumpmapIntensity
+// normalmapIntensity
+// displacementMapIntensity
+// specularmapIntensity
+// opacitymapIntensity
+// aomapIntensity
+// emissionIntensity
+// subsurfaceIntensity
+// sssRScale
+// sssGScale
+// sssBScale
+// blendMaterial
+// translucency
