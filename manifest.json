@@ -85,10 +85,22 @@
       "url": "https://github.com/Makehuman-2/MH2_Creator_Portal/releases/download/cc-by/hm08-Teeth_forward_daniflor.zip",
       "base": "hm08",
       "license": "CC0",
-      "author": "Daniel Flores", 
+      "author": "Daniel Flores",
       "thumb": "https://raw.githubusercontent.com/Makehuman-2/MH2_Creator_Portal/main/resource/teeth_forward_thumb.png",
       "type": "target",
       "size": 0.57
     }
-  }
+  },
+  "assets": [
+    {
+      "id": "daflo_neat_teeth",
+      "name": "daflo_neat_teeth",
+      "type": "teeth",
+      "license": "CC0",
+      "description": "neat teeth, for better results use with \"teeth_forward_daniflor\" target.",
+      "author": "Daniel Flores",
+      "url": "https://github.com/Makehuman-2/MH2_Creator_Portal/releases/download/portal-assets/daflo_neat_teeth.zip",
+      "thumb": "https://raw.githubusercontent.com/Makehuman-2/MH2_Creator_Portal/main/resource/daflo_neat_teeth_thumb.png"
+    }
+  ]
 }
