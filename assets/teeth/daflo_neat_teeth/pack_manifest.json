@@ -1,0 +1,17 @@
+{
+    "id": "daflo_neat_teeth",
+    "name": "daflo_neat_teeth",
+    "type": "teeth",
+    "license": "CC0",
+    "description": "neat teeth, for better results use with \"teeth_forward_daniflor\" target.",
+    "author": "Daniel Flores",
+    "files": [
+        "assets/teeth/daflo_neat_teeth/daflo_neat_teeth.mhbin",
+        "assets/teeth/daflo_neat_teeth/daflo_neat_teeth.mhclo",
+        "assets/teeth/daflo_neat_teeth/daflo_neat_teeth.mhmat",
+        "assets/teeth/daflo_neat_teeth/daflo_neat_teeth.obj",
+        "assets/teeth/daflo_neat_teeth/daflo_neat_teeth.thumb",
+        "assets/teeth/daflo_neat_teeth/daflo_neat_teeth_diffuse.png",
+        "assets/teeth/daflo_neat_teeth/daflo_neat_teeth_roughnessmap.png"
+    ]
+}
