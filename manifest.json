@@ -89,25 +89,23 @@
       "thumb": "https://raw.githubusercontent.com/Makehuman-2/MH2_Creator_Portal/main/resource/teeth_forward_thumb.png",
       "type": "target",
       "size": 0.57
-    }
-  },
-  "assets": [
-    {
-      "id": "daflo_neat_teeth",
+    },
+    "hm08-daflo_neat_teeth.zip": {
       "name": "daflo_neat_teeth",
       "type": "teeth",
       "license": "CC0",
-      "description": "neat teeth, for better results use with \"teeth_forward_daniflor\" target.",
-      "author": "Daniel Flores",
+      "base": "hm08",
+      "descr": "neat teeth, for better results use with \"teeth_forward_daniflor\" target.",
       "url": "https://github.com/Makehuman-2/MH2_Creator_Portal/releases/download/portal-assets/daflo_neat_teeth.zip",
+      "author": "Daniel Flores",
       "thumb": "https://raw.githubusercontent.com/Makehuman-2/MH2_Creator_Portal/main/resource/daflo_neat_teeth_thumb.png"
     },
-    {
-      "id": "shanes_shirt1",
+    "hm08-shanes_shirt1.zip",
       "name": "shanes_shirt1",
       "type": "clothes",
       "license": "CC-BY",
-      "description": "A shirt for male models that buttons down the front, and has long sleeves.",
+      "base": "hm08",
+      "descr": "A shirt for male models that buttons down the front, and has long sleeves.",
       "author": "Clutch_Creates",
       "url": "https://github.com/Makehuman-2/MH2_Creator_Portal/releases/download/portal-assets/shanes_shirt1.zip",
       "thumb": "https://raw.githubusercontent.com/Makehuman-2/MH2_Creator_Portal/main/resource/shanes_shirt1_thumb.png"
